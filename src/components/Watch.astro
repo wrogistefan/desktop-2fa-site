@@ -1,7 +1,11 @@
+---
+import BrandAnimation from './BrandAnimation.astro';
+---
 <section id="watch" class="watch-section" aria-labelledby="watch-heading">
   <p class="eyebrow">D2FA Watch · Wear OS · The first ecosystem extension</p>
   <h2 id="watch-heading">D2FA Watch: the companion experience <span class="status-badge">0.3.0 development milestone</span></h2>
-  <p class="watch-intro">The first ecosystem extension. D2FA Watch brings the local-first authentication experience to your wrist: read codes and countdowns without opening your computer. Its independent Kotlin implementation stores accounts locally and works without a cloud service or required phone companion.</p>
+  <BrandAnimation name="desktop-to-watch-refined" label="Desktop-to-watch transfer concept" lazy caption="Transfer concept · Sample code" />
+  <p class="watch-intro">The first ecosystem extension. D2FA Watch brings the local-first authentication experience to your wrist: generate codes offline on the watch and read countdowns without opening your computer. Its independent Kotlin implementation stores accounts locally and works without a cloud service or required phone companion.</p>
   <div class="watch-layout">
     <div>
       <h3>Available in the 0.3.0 milestone</h3>
@@ -19,12 +23,19 @@
     </figure>
   </div>
   <div class="watch-next">
-    <span class="status-badge">Planned · Not available yet</span>
+    <span class="status-badge">In development · Not available yet</span>
     <h3>Set up on desktop. Choose what goes to your watch.</h3>
     <p>The goal is to select accounts on your computer, preview them on the watch and explicitly accept their addition. Less typing on a small screen, without transferring your entire vault or its password.</p>
-    <p>Selected-account packages and confirmation/retry rules are being designed. Computer-to-watch transfer is not available yet. The current Watch app has no import/export or automatic synchronization.</p>
+    <p><strong>Transfer progress · 29 November 2026:</strong> implementation is underway in both repositories, beyond the initial design stage. The animation illustrates the intended experience, not a working paired-app transfer.</p>
+    <ul class="watch-progress">
+      <li><strong>Desktop:</strong> an opt-in Textual configurator selects accounts from a vault or a temporary, memory-only source. LAN session handling, authentication, reconnect/status handling and experimental native host packages are implemented. Installed-package checks and a subset of hostile-authentication tests passed on Windows, macOS and Linux.</li>
+      <li><strong>Watch:</strong> versioned storage, transfer receipts, recovery, account validation and internal approval/session handling are implemented. Optional native-core packaging has been added; its APK verification remains pending. The product app still has no network receiver or transfer-confirmation UI.</li>
+      <li><strong>Before release:</strong> finish the Watch receiver and consent flow, qualify release packages, complete adversarial/security review, and test both apps together on a physical Wear OS device. Those paired-device checks have not run. Transfer is not available to users yet; current Watch has no import/export or automatic synchronization.</li>
+    </ul>
+    <p class="section-links"><a href="https://github.com/wrogistefan/desktop-2fa/blob/d625a70723850668a8edebf556b0d4741e8937d4/docs/transfer/acceptance-ledger.md">Desktop implementation and test evidence</a><a href="https://github.com/wrogistefan/desktop-2fa-watch/blob/ff387fb6aaf3fa4316d4f10de3d0b6a24a7521d7/docs/transfer/README.md">Watch implementation and remaining work</a></p>
   </div>
   <p class="muted">Development evidence covers one Galaxy Watch Ultra and controlled tests, not every Wear OS device. Interoperability tests pin Desktop 0.10.0; they are not a tested 0.11.0 transfer workflow. Keep provider recovery codes: Watch has no user-facing backup/export yet.</p>
   <p><strong>Desktop-2FA stays free and open source.</strong> Watch is planned as a separate paid app; this is a development update, not a store-launch announcement.</p>
+  <p><a href="#development-status">Current Desktop and Watch development status · 29 November 2026</a></p>
   <p class="section-links"><a href="https://github.com/wrogistefan/desktop-2fa-watch/tree/v0.3.0">0.3.0 milestone</a><a href="https://github.com/wrogistefan/desktop-2fa-watch/blob/v0.3.0/docs/testing/physical-watch-2026-11-11.md">Physical-device evidence</a><a href="https://github.com/wrogistefan/desktop-2fa-watch/blob/v0.3.0/docs/transfer/package-v1.md">Transfer design</a></p>
 </section>

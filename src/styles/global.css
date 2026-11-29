@@ -137,16 +137,6 @@ body {
   margin: 0 auto;
 }
 
-.hero-graphic {
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  margin: 0 auto 40px;
-  opacity: 0.95;
-  filter: drop-shadow(0 18px 40px rgba(15, 23, 42, 0.5));
-  animation: float 18s ease-in-out infinite;
-}
-
 .hero-title {
   font-size: clamp(2.7rem, 6vw, 3.6rem);
   font-weight: 600;
@@ -649,3 +639,44 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); 
 }
 
 .hero-links { justify-content: center; text-align: center; }
+
+/* Branding: unframed media on a continuous page background. */
+body { background: var(--color-bg); }
+.hero { padding: 28px 24px 48px; text-align: left; overflow: visible; }
+.hero::before { display: none; }
+.brand-navigation { width: 100%; max-width: 1200px; margin: 0 auto 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--color-text); font-size: 1rem; font-weight: 600; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.brand-mark { font: 500 1.15rem var(--font-mono); border-bottom: 2px solid #58a6ff; padding: 1px 0 4px; letter-spacing: -.05em; }
+.brand-navigation .theme-toggle { position: static; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 36px; max-width: 1200px; }
+.hero-copy { min-width: 0; }
+.hero-title { font-size: clamp(2.2rem, 4.3vw, 4rem); line-height: 1.12; text-wrap: balance; }
+.hero-subheading { margin: 24px 0; color: var(--color-text-muted); }
+.hero-actions, .hero-links { justify-content: flex-start; text-align: left; }
+.install-snippet { max-width: 100%; padding: 10px 12px; box-shadow: none; color: var(--color-text); }
+.install-snippet code { background: none; padding: 0; }
+.install-snippet button, .animation-toggle { font: inherit; font-size: .8rem; color: var(--color-text); background: transparent; border: 1px solid var(--color-border); border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+#copy-status { min-height: 1.7em; margin: 4px 0; }
+.brand-animation { margin: 0; width: 100%; min-width: 0; }
+.animation-stage { aspect-ratio: 4 / 3; position: relative; background: transparent; }
+.animation-stage video, .animation-stage img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; border: 0; border-radius: 0; background: transparent; }
+/* Feather the opaque MP4 edge into either theme; WebM uses the same unobtrusive edge. */
+.animation-stage video.opaque-fallback { mask-image: radial-gradient(ellipse closest-side, #000 62%, transparent 100%); }
+.animation-controls { min-height: 42px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; font-size: .78rem; color: var(--color-text-muted); }
+.animation-toggle:disabled { display: none; }
+.watch-section { background: transparent; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; padding: 40px 0 0; }
+.watch-section > .brand-animation { max-width: 640px; margin: 32px auto; }
+.footer > .brand { margin-bottom: 24px; }
+@media (max-width: 760px) {
+  .hero { padding: 20px 18px 32px; }
+  .brand-navigation { margin-bottom: 44px; }
+  .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-actions { align-items: stretch; }
+  .hero-inner > * { order: initial; }
+  .install-snippet { width: 100%; }
+}
+
+.terminal-capture { margin: 28px 0; }
+.terminal-capture .hero-product { margin-top: 0; }
+.terminal-capture figcaption { text-align: center; }

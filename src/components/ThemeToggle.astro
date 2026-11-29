@@ -40,7 +40,8 @@ const label = "Toggle theme";
     }
 
     function initTheme() {
-      const stored = localStorage.getItem(STORAGE_KEY);
+      let stored: string | null = null;
+      try { stored = localStorage.getItem(STORAGE_KEY); } catch { /* Storage may be disabled. */ }
       if (stored === 'light' || stored === 'dark' || stored === 'auto') {
         applyTheme(stored);
       } else {
@@ -61,10 +62,9 @@ const label = "Toggle theme";
       if (!btn) return;
 
       btn.addEventListener('click', () => {
-        const current =
-          localStorage.getItem(STORAGE_KEY) ?? 'auto';
+        const current = document.getElementById('theme-toggle-text')?.textContent?.toLowerCase() ?? 'auto';
         const next = nextTheme(current);
-        localStorage.setItem(STORAGE_KEY, next);
+        try { localStorage.setItem(STORAGE_KEY, next); } catch { /* Theme still works for this visit. */ }
         applyTheme(next);
       });
     });

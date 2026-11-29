@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeInit from '../components/ThemeInit.astro';
 import JsonLdSoftwareApp from '../components/JsonLdSoftwareApp.astro';
 import Header from '../components/Header.astro';
 import Ecosystem from '../components/Ecosystem.astro';
@@ -23,27 +24,28 @@ import AfterFooterDocsLinks from "../components/AfterFooterDocsLinks.astro";
 <!doctype html>
 <html lang="en">
 <head>
+  <ThemeInit />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Desktop-2FA — Own your keys. Own your codes.</title>
+  <title>Desktop-2FA — Two-factor codes, generated offline.</title>
 
-  <meta name="description" content="Desktop-2FA is the foundation of a local-first authentication ecosystem that keeps your TOTP secrets under your control.">
+  <meta name="description" content="An authenticator for your terminal. Manage your accounts, see when codes expire, and keep your secrets in an encrypted vault on your computer.">
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Łukasz Perek" />
   <meta name="theme-color" content="#0f172a" />
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Desktop-2FA — Own your keys. Own your codes." />
-  <meta property="og:description" content="Desktop-2FA is the foundation of a local-first authentication ecosystem that keeps your TOTP secrets under your control." />
+  <meta property="og:title" content="Desktop-2FA — Two-factor codes, generated offline." />
+  <meta property="og:description" content="An authenticator for your terminal. Manage your accounts, see when codes expire, and keep your secrets in an encrypted vault on your computer." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://desktop-2fa.org/og-image.svg" />
   <meta property="og:url" content="https://desktop-2fa.org/" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Desktop-2FA — Own your keys. Own your codes." />
-  <meta name="twitter:description" content="Desktop-2FA is the foundation of a local-first authentication ecosystem that keeps your TOTP secrets under your control." />
+  <meta name="twitter:title" content="Desktop-2FA — Two-factor codes, generated offline." />
+  <meta name="twitter:description" content="An authenticator for your terminal. Manage your accounts, see when codes expire, and keep your secrets in an encrypted vault on your computer." />
   <meta name="twitter:image" content="https://desktop-2fa.org/og-image.svg" />
 
   <!-- Canonical -->
@@ -60,7 +62,7 @@ import AfterFooterDocsLinks from "../components/AfterFooterDocsLinks.astro";
   <body>
     <div class="page">
       <main class="page-main">
-        <Header showcase />
+        <Header />
 
         <div class="container">
           <Ecosystem />
