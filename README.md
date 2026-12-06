@@ -49,9 +49,11 @@ localized; full upstream reference links and the expandable version-pinned
 upstream changelog are explicitly marked as English. Translations have not had
 an independent native-speaker review.
 
-`src/pages/sitemap.xml.ts` generates **dist/sitemap.xml** during build with all
-55 canonical URLs, reciprocal language alternates, x-default and the release
-update date. There is no longer a manually maintained public/sitemap.xml.
+`public/sitemap.xml` is a static XML file, copied unchanged to `dist/sitemap.xml`
+during build. It preserves the pre-merge format: the standard sitemap namespace
+and readable `url` entries with `loc`, `lastmod`, `changefreq` and `priority`.
+It lists all 55 canonical URLs. Update it when adding/removing pages or changing
+their content dates. Language alternates and x-default remain in each HTML head.
 `public/robots.txt` keeps the production sitemap URL.
 
 ## Branding and screenshots
@@ -88,7 +90,7 @@ does not deploy or change hosting configuration.
 ## Verification
 
 - `npm.cmd run check`: no errors, warnings or hints.
-- `npm.cmd run build`: 55 HTML pages and generated sitemap.
+- `npm.cmd run build`: 55 HTML pages and the copied static sitemap.
 - Chrome browser checks: all 55 routes, lang/canonical/alternate metadata,
   schema version/language, sitemap and internal links/anchors.
 - All five languages at 375px and 1440px in light/dark: no horizontal overflow;
