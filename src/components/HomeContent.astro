@@ -1,0 +1,67 @@
+---
+import BrandAnimation from './BrandAnimation.astro';
+import InstallContent from './InstallContent.astro';
+import FaqContent from './FaqContent.astro';
+import { getLanguage, localPath, translator, type Message } from '../i18n';
+import { release } from '../data/release';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+const path = (value: string) => localPath(lang, value);
+const cards: [Message, Message][] = [['windows', 'windowsBody'], ['terminal', 'terminalBody'], ['watch', 'watchBody']];
+const core: [Message, Message][] = [['vault', 'vaultBody'], ['security', 'crypto'], ['totp', 'totpBody'], ['terminal', 'architectureBody']];
+const features: [Message, Message][] = [['localFirst', 'syncA'], ['security', 'crypto'], ['totp', 'totpBody'], ['qr', 'qrBody'], ['backup', 'backupBody'], ['fiveLanguages', 'fiveBody']];
+const captures: [string, Message, Message][] = [['05-qr-en', 'qr', 'qrBody'], ['06-backups-en', 'backup', 'backupBody']];
+const steps: [Message, Message][] = [['create', 'createBody'], ['setup', 'qrBody'], ['use', 'totpBody'], ['protect', 'backupBody']];
+const choices: [Message, Message][] = [['localFirst', 'syncA'], ['windows', 'platformsA'], ['terminal', 'terminalBody'], ['passwordQ', 'recovery']];
+---
+<section id="ecosystem" aria-labelledby="ecosystem-heading">
+  <p class="eyebrow">{t('localFirst')}</p><h2 id="ecosystem-heading">{t('ecosystem')}</h2><p>{t('ecosystemIntro')}</p>
+  <div class="ecosystem-grid">{cards.map(([title, body]) => <article><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div>
+</section>
+<section id="architecture" aria-labelledby="architecture-heading">
+  <h2 id="architecture-heading">{t('architecture')}</h2><p>{t('architectureBody')}</p>
+  <div class="architecture-grid">{core.map(([title, body]) => <article><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div>
+  <p class="section-links"><a href={path('/docs/vault')}>{t('vault')}</a><a href={path('/docs/security')}>{t('security')}</a><a href="https://github.com/wrogistefan/desktop-2fa">GitHub</a></p>
+</section>
+<section id="desktop-app" class="terminal-section" aria-labelledby="desktop-heading">
+  <p class="eyebrow">{t('available')} · {t('windows')}</p><h2 id="desktop-heading">{t('appHeading')}</h2><p>{t('accountsBody')}</p>
+  <figure class="terminal-capture">
+    <a class="hero-product" href={`/screenshots/windows-v1/${lang === 'pl' ? '11-accounts-pl' : '03-accounts-en'}.png`}><img src={`/screenshots/windows-v1/${lang === 'pl' ? '11-accounts-pl' : '03-accounts-en'}.png`} alt={t('accounts')} width="1100" height="740" loading="lazy" decoding="async" /></a>
+    <figcaption class="muted hero-caption">{t('screenshotNote')}</figcaption>
+  </figure>
+  <div class="ui-benefits">{([['accounts', 'accountsBody'], ['qr', 'qrBody'], ['backup', 'backupBody']] as [Message, Message][]).map(([title, body]) => <article><h3>{t(title)}</h3><p>{t(body)}</p></article>)}</div>
+  <p><a href={path('/docs/windows')}>{t('windowsGuide')}</a></p>
+</section>
+<section id="screenshots" aria-labelledby="screenshots-heading">
+  <h2 id="screenshots-heading">{t('screenshots')}</h2>
+  <div class="screenshot-grid">{captures.map(([file, title, description]) => <figure class="screenshot-card"><a href={`/screenshots/windows-v1/${file}.png`}><img src={`/screenshots/windows-v1/${file}.png`} alt={t(title)} width="1100" height="740" loading="lazy" decoding="async" /></a><figcaption><h3>{t(title)}</h3><p>{t(description)}</p></figcaption></figure>)}</div>
+  <p class="muted">{t('screenshotNote')}</p><p><a href={path('/docs/ui-report#report-heading')}>{t('screenshots')}</a> · <a href={`${release.source}assets/screenshots/windows-v1/README.md`}>{t('upstream')}</a></p>
+</section>
+<section id="terminal-ui" aria-labelledby="terminal-heading">
+  <p class="eyebrow">{t('historical')}</p><h2 id="terminal-heading">{t('terminal')}</h2><p>{t('terminalBody')}</p>
+  <figure class="terminal-capture"><a class="hero-product" href="/screenshots/textual-ui/03-accounts.png"><img src="/screenshots/textual-ui/03-accounts.png" alt={t('terminal')} width="1360" height="978" loading="lazy" decoding="async" /></a><figcaption class="muted hero-caption">{t('terminalNote')}</figcaption></figure>
+  <pre><code>d2fa ui</code></pre><p><a href={path('/docs/cli#terminal-ui')}>{t('cli')}</a></p>
+</section>
+<section id="watch" class="watch-section" aria-labelledby="watch-heading">
+  <p class="eyebrow">{t('watch')} · 0.3.0</p><h2 id="watch-heading">{t('watch')}</h2>
+  <BrandAnimation name="desktop-to-watch-refined" label={t('concept')} lazy caption={t('concept')} />
+  <p class="watch-intro">{t('watchBody')}</p>
+  <div class="watch-transfer-plan"><h3>{t('transfer')}</h3><p>{t('transferBody')}</p></div>
+  <div class="screenshot-grid">{['accounts', 'account-wizard'].map(file => <figure class="screenshot-card"><a href={`/screenshots/watch-0.3.0/${file}.png`}><img src={`/screenshots/watch-0.3.0/${file}.png`} alt={`${t('watch')} · 0.3.0`} width="480" height="480" loading="lazy" /></a></figure>)}</div>
+  <p class="section-links"><a href="https://github.com/wrogistefan/desktop-2fa-watch/tree/v0.3.0">Watch 0.3.0</a><a href="https://github.com/wrogistefan/desktop-2fa-watch/blob/ff387fb6aaf3fa4316d4f10de3d0b6a24a7521d7/docs/transfer/README.md">{t('status')} · Watch</a></p>
+</section>
+<section id="install" aria-labelledby="install-heading"><h2 id="install-heading">{t('install')}</h2><InstallContent /></section>
+<section id="features" aria-labelledby="features-heading"><h2 id="features-heading">{t('features')}</h2><div class="features-grid">{features.map(([title, body]) => <article class="feature"><h3 class="feature-title">{t(title)}</h3><p class="feature-desc">{t(body)}</p></article>)}</div></section>
+<section id="how-it-works" aria-labelledby="how-heading"><h2 id="how-heading">{t('how')}</h2>{steps.map(([title, body]) => <><h3>{t(title)}</h3><p>{t(body)}</p></>)}</section>
+<section id="security" aria-labelledby="security-heading"><h2 id="security-heading">{t('security')}</h2><ul><li>{t('crypto')}</li><li>{t('localFirst')}. {t('syncA')}</li><li>{t('session')}</li></ul><p>{t('threat')}</p><p>{t('recovery')}</p><p><a href={path('/docs/security')}>{t('security')}</a></p></section>
+<section id="cli-examples" aria-labelledby="cli-heading"><h2 id="cli-heading">{t('cli')}</h2><p>{t('cliBody')}</p><pre><code>d2fa vault init
+d2fa add
+d2fa code GitHub --copy
+d2fa list --indices
+d2fa code GitHub --json
+d2fa code GitHub --raw
+d2fa backup</code></pre><p><a href={path('/docs/cli')}>{t('cli')}</a></p></section>
+<section id="who-is-it-for" aria-labelledby="who-heading"><h2 id="who-heading">{t('who')}</h2><p>{t('whoBody')}</p></section>
+<section id="comparison" aria-labelledby="comparison-heading"><h2 id="comparison-heading">{t('comparison')}</h2><div class="table-wrapper"><table><thead><tr><th>{t('choice')}</th><th>{t('meaning')}</th></tr></thead><tbody>{choices.map(([title, body]) => <tr><td>{t(title)}</td><td>{t(body)}</td></tr>)}</tbody></table></div></section>
+<section id="faq" aria-labelledby="faq-heading"><h2 id="faq-heading">{t('faq')}</h2><FaqContent /></section>
+<section id="development-status" aria-labelledby="status-heading"><p class="eyebrow">{t('status')} · {release.date}</p><h2 id="status-heading">{t('milestone')}</h2><p>{t('releaseBody')}</p><p>{t('upgrade')}</p><p>{t('transferBody')}</p><p class="section-links"><a href={release.url}>{t('releases')}</a><a href={path('/docs/changelog')}>{t('changelog')}</a><a href={`${release.source}docs/release-v1.0.md`}>{t('upstream')}</a></p></section>

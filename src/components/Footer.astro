@@ -1,13 +1,14 @@
 ---
 import Brand from './Brand.astro';
+import { getLanguage, translator } from '../i18n';
+const t = translator(getLanguage(Astro.url.pathname));
 ---
-
 <footer class="footer" role="contentinfo">
   <Brand />
-  <nav class="footer-links" aria-label="Footer navigation">
+  <nav class="footer-links" aria-label={t('contact')}>
     <a href="https://github.com/wrogistefan/desktop-2fa">GitHub</a>
-    <a href="mailto:contact@desktop-2fa.org">Contact: contact@desktop-2fa.org</a>
-    <a href="mailto:security@desktop-2fa.org">Security: security@desktop-2fa.org</a>
+    <a href="mailto:contact@desktop-2fa.org">{t('contact')}: contact@desktop-2fa.org</a>
+    <a href="mailto:security@desktop-2fa.org">{t('securityContact')}: security@desktop-2fa.org</a>
   </nav>
-  <p>desktop‑2fa</p>
+  <p>Desktop-2FA · 1.0.0</p>
 </footer>

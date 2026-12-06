@@ -1,12 +1,9 @@
+---
+import { docs, docTitles, getLanguage, localPath, translator } from '../i18n';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+---
 <nav class="documentation-nav" aria-labelledby="documentation-heading">
-  <h2 id="documentation-heading">Documentation</h2>
-  <div class="documentation-links">
-    <a href="/docs/install">Installation</a>
-    <a href="/docs/cli">CLI Reference</a>
-    <a href="/docs/security">Security Model</a>
-    <a href="/docs/vault">Vault Guide</a>
-    <a href="/docs/ux">Application Behavior</a>
-    <a href="/docs/faq">FAQ</a>
-    <a href="/docs/changelog">Changelog</a>
-  </div>
+  <h2 id="documentation-heading"><a href={localPath(lang, '/docs/')}>{t('docs')}</a></h2>
+  <div class="documentation-links">{docs.map(doc => <a href={localPath(lang, `/docs/${doc}`)}>{t(docTitles[doc])}</a>)}</div>
 </nav>

@@ -1,1 +1,6 @@
-<a class="brand" href="/" aria-label="Desktop-2FA home"><span class="brand-mark" aria-hidden="true">2FA</span><span>Desktop‑2FA</span></a>
+---
+import { getLanguage, localPath, translator } from '../i18n';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+---
+<a class="brand" href={localPath(lang)} aria-label={`Desktop-2FA · ${t('home')}`}><span class="brand-logo" aria-hidden="true"><img src="/branding/d2fa-logo.png" alt="" width="1254" height="1254" /></span><span>Desktop‑2FA</span></a>

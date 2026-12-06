@@ -1,0 +1,83 @@
+---
+import InstallContent from './InstallContent.astro';
+import FaqContent from './FaqContent.astro';
+import { getLanguage, localPath, translator, docs, docTitles, type Doc, type Message } from '../i18n';
+import { release } from '../data/release';
+import { marked, Renderer } from 'marked';
+import changelog from '../data/changelog-v1.0.0.md?raw';
+interface Props { doc?: Doc }
+const { doc } = Astro.props;
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+const paragraphs: Record<Doc, Message[]> = {
+  install: ['installSteps', 'platformsA', 'upgrade'],
+  windows: ['windowsBody', 'installSteps', 'createBody', 'paths', 'qrBody', 'qrLimits', 'accountsBody', 'backupBody', 'session', 'fiveBody', 'upgrade', 'recovery'],
+  cli: ['terminalBody', 'cliBody', 'paths', 'textualDetails', 'cliOutput', 'passwordFiles', 'session', 'recovery'],
+  security: ['crypto', 'passwordPolicy', 'vaultLimits', 'session', 'threat', 'recovery'],
+  vault: ['vaultBody', 'paths', 'createBody', 'vaultLimits', 'backupBody', 'upgrade', 'recovery'],
+  ux: ['createBody', 'accountsBody', 'qrBody', 'qrLimits', 'vaultLimits', 'session', 'fiveBody', 'syncA'],
+  faq: [], changelog: ['releaseBody', 'upgrade', 'historyBody', 'transferBody'],
+  'ui-report': ['screenshotNote', 'validation', 'terminalNote'],
+};
+const sources: Record<Doc, string> = {
+  install: 'docs/windows-user-guide.md', windows: 'docs/windows-user-guide.md', cli: 'docs/user_manual.md#commands',
+  security: 'docs/SECURITY.md', vault: 'docs/user_manual.md#vault-file-location', ux: 'docs/windows-user-guide.md',
+  faq: 'README.md', changelog: 'CHANGELOG.md', 'ui-report': 'assets/screenshots/windows-v1/README.md',
+};
+const headings: Partial<Record<Message, Message>> = {
+  installSteps: 'install', platformsA: 'platformsQ', upgrade: 'upgradeQ',
+  windowsBody: 'windows', createBody: 'create', paths: 'vault', qrBody: 'qr',
+  qrLimits: 'qr', accountsBody: 'accounts', backupBody: 'backup', session: 'behavior',
+  fiveBody: 'fiveLanguages', recovery: 'passwordQ', terminalBody: 'terminal', cliBody: 'cli',
+  crypto: 'security', passwordPolicy: 'passwordQ', threat: 'security', vaultBody: 'vault',
+  releaseBody: 'windows', historyBody: 'changelog', transferBody: 'transfer',
+  screenshotNote: 'screenshots', validation: 'status', terminalNote: 'historical', syncA: 'syncQ',
+  textualDetails: 'terminal', cliOutput: 'cli', passwordFiles: 'security', vaultLimits: 'vault',
+};
+const renderer = new Renderer();
+renderer.html = ({ text }) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+renderer.heading = function({ depth, tokens }) {
+  const level = Math.min(depth + 1, 6);
+  return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>`;
+};
+renderer.link = function(token) {
+  const href = new URL(token.href, release.source).href;
+  if (!/^https?:/.test(href)) return this.parser.parseInline(token.tokens);
+  return `<a href="${href.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">${this.parser.parseInline(token.tokens)}</a>`;
+};
+const changelogHtml = doc === 'changelog' ? marked.parse(changelog, { renderer }) : '';
+---
+<article class="docs-content" id="report-heading">
+  <a class="back-link" href={localPath(lang, doc ? '/docs/' : '/')}>{t(doc ? 'back' : 'home')}</a>
+  <h1>{t(doc ? docTitles[doc] : 'docs')}</h1>
+  {!doc ? <><p>{t('docsIntro')}</p><ul class="docs-links">{docs.map(item => <li><a href={localPath(lang, `/docs/${item}`)}>{t(docTitles[item])}</a></li>)}</ul></> : <>
+    {(doc === 'install') && <InstallContent />}
+    {paragraphs[doc].map((key) => <>{headings[key] && <h2>{t(headings[key]!)}</h2>}<p>{t(key)}</p></>)}
+    {(doc === 'windows') && <p><a class="btn btn-primary" href={release.installer}>{t('download')}</a></p>}
+    {(doc === 'windows' || doc === 'security') && <p>{t('unsigned')}</p>}
+    {(doc === 'windows' || doc === 'install') && <><p><a href={release.checksums}>{t('checksums')}</a> · <a href={release.url}>{t('releases')}</a></p><pre><code>Get-FileHash .\Desktop2FA-1.0.0-win11-x64-setup.exe -Algorithm SHA256</code></pre><p>SHA256: <code>{release.sha256}</code></p></>}
+    {(doc === 'cli') && <><h2 id="terminal-ui">{t('terminal')}</h2><pre><code>d2fa ui</code></pre><h2>{t('cli')}</h2><pre><code>d2fa --help
+d2fa vault init
+d2fa add
+d2fa list --indices
+d2fa code GitHub --copy
+d2fa code GitHub --copy-only
+d2fa code GitHub --json
+d2fa code GitHub --raw
+d2fa backup
+d2fa export ./backup.d2fa
+d2fa --vault ./recovered.d2fa import ./backup.d2fa
+d2fa vault unlock
+d2fa vault change-password
+d2fa --vault ./work.d2fa list</code></pre></>}
+    {(doc === 'vault') && <pre><code>d2fa --vault ./work.d2fa vault path
+d2fa --vault ./work.d2fa backup
+d2fa --vault ./work.d2fa export ./backup.d2fa
+d2fa --vault ./recovered.d2fa import ./backup.d2fa</code></pre>}
+    {(doc === 'faq') && <FaqContent />}
+    {(doc === 'ui-report' || doc === 'windows') && <div class="screenshot-grid">{['03-accounts-en', '05-qr-en', '06-backups-en', '09-about-en'].map((file, index) => <figure class="screenshot-card"><a href={`/screenshots/windows-v1/${file}.png`}><img src={`/screenshots/windows-v1/${file}.png`} alt={t((['accounts', 'qr', 'backup', 'windows'] as const)[index])} loading="lazy" /></a></figure>)}</div>}
+    <p><a href={`${release.source}${sources[doc]}`} lang="en">{t('upstream')}</a></p>
+    {(doc === 'changelog' || doc === 'ui-report') && <p><a href={release.url}>{t('releases')}</a></p>}
+    {doc === 'changelog' && <details class="upstream-changelog"><summary>{t('upstream')}</summary><div lang="en" class="changelog-content" set:html={changelogHtml} /></details>}
+  </>}
+</article>

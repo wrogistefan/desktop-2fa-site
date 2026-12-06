@@ -1,58 +1,102 @@
-# desktop-2fa-site
+﻿# desktop-2fa-site
 
-Astro-based landing page for [desktop-2fa](https://github.com/wrogistefan/desktop-2fa).
+Astro static site for [Desktop-2FA](https://desktop-2fa.org/).
 
-## Development
+## Release baseline
 
-```bash
+The site describes Desktop-2FA **1.0.0**, released 6 December 2026:
+[tag v1.0.0](https://github.com/wrogistefan/desktop-2fa/releases/tag/v1.0.0),
+commit `e53c5ad0cb6f796b601cb779b8593bb27575596f`.
+Release URLs, version, date and published installer checksum live in
+`src/data/release.ts`. The release API, installer/checksum URLs and PyPI 1.0.0
+were checked on 6 December 2026. Installer bytes were not downloaded or executed
+as part of the website update.
+
+Windows desktop supports Windows 11 x64, with no Python installation required.
+The ordinary unsigned setup EXE is downloaded directly from GitHub Releases;
+no installer or candidate ZIP is hosted by this site. CLI/Textual remains a
+separate Python-package installation for Windows, macOS and Linux.
+
+The D2FA v1 vault format and cryptographic parameters have not changed. The
+site distinguishes GUI QR import, encrypted backup/restore and five interface
+languages from experimental Watch transfer, which is outside Windows v1.0.
+Watch retains the separately dated 0.3.0 milestone and 29 November transfer
+progress evidence; the Windows release does not establish a newer Watch release.
+
+## Languages and routes
+
+- English: `/`
+- Polish: `/pl/`
+- German: `/de/`
+- Italian: `/it/`
+- Japanese: `/ja/`
+
+Each language has the landing page and ten documentation pages, including the
+new Windows guide: 55 HTML pages total. Existing English documentation routes
+remain available. The language switch retains the corresponding document.
+Pages use trailing slashes consistently in links, canonical URLs and alternates.
+
+On `/`, a small browser script selects the first supported language from
+`navigator.languages` (including regional variants such as pl-PL), falling back
+to English. A manually selected language is remembered in localStorage and takes
+priority on later visits to `/`. Explicit localized URLs and documentation links
+are never automatically redirected. Query strings and fragments are preserved.
+Without JavaScript the root remains English and all language links still work.
+
+`src/i18n/messages.ts` contains five required translations per entry. Shared
+components render translated text as escaped Astro text. Site guides are
+localized; full upstream reference links and the expandable version-pinned
+upstream changelog are explicitly marked as English. Translations have not had
+an independent native-speaker review.
+
+`src/pages/sitemap.xml.ts` generates **dist/sitemap.xml** during build with all
+55 canonical URLs, reciprocal language alternates, x-default and the release
+update date. There is no longer a manually maintained public/sitemap.xml.
+`public/robots.txt` keeps the production sitemap URL.
+
+## Branding and screenshots
+
+The new owner-supplied logo is used in header/footer, favicon and social metadata.
+The existing colors, typography, grids, light/dark themes and two animations are
+retained. Animation controls, theme controls and clipboard messages are localized.
+Animation media still loads by theme, with deferred Watch loading, separate pause
+controls, MP4 fallback and reduced-motion stills.
+
+`public/screenshots/windows-v1/` contains actual source-run Qt GUI 1.0.0 captures
+from the release repository, with synthetic accounts and a fixed clock. Their
+files were compared with the tag. English screenshots are clearly identified;
+Polish uses the available Polish account list. Captures demonstrate real forms,
+not execution of the installer or completed QR decoding/restore. Historical
+Textual 0.11.0 and Watch 0.3.0 images retain their separate labels/provenance.
+
+## Development and local review
+
+```sh
 npm install
-npm run dev
+npm run check
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-The changelog page fetches `CHANGELOG.md` from the
-[desktop-2fa repository](https://github.com/wrogistefan/desktop-2fa) during
-`npm run build`, so a build requires network access to GitHub.
+On Windows PowerShell with script execution disabled, use `npm.cmd`.
+Preview: http://127.0.0.1:4321/ or http://127.0.0.1:4321/pl/.
+`npm run dev -- --host 127.0.0.1` provides live reload while editing.
+Builds use the checked-in changelog snapshot and need no GitHub content fetch.
+Upload `dist/` manually through the existing deployment process. This update
+does not deploy or change hosting configuration.
 
-## Content baseline
+## Verification
 
-The site describes Desktop-2FA 0.11.0 (v0.11.0, commit
-6457b420213f9bdc11fa5902b3bad5dc1792a75d) and Watch 0.3.0 (v0.3.0,
-commit 187f8216510f6ebbb7806fe74db171d3f75975fe).
+- `npm.cmd run check`: no errors, warnings or hints.
+- `npm.cmd run build`: 55 HTML pages and generated sitemap.
+- Chrome browser checks: all 55 routes, lang/canonical/alternate metadata,
+  schema version/language, sitemap and internal links/anchors.
+- All five languages at 375px and 1440px in light/dark: no horizontal overflow;
+  clipboard, theme cycling, animation pause/play, deferred Watch video and
+  reduced motion checked. Japanese Windows guide also checked without JavaScript.
+- QA scripts, screenshots and reports are local ignored files in `.preview-qa/`;
+  browser tooling reuses the existing ignored `.local-tools/` installation.
 
-The desktop Textual UI is available now. Watch is a standalone development MVP;
-selected-account transfer has a proposed contract but no transport/receiver/UI.
-Its interoperability evidence pins Desktop 0.10.0, not 0.11.0. Paid Watch
-positioning is planned, with no store-launch claim.
-
-Selected synthetic terminal captures are in public/screenshots/textual-ui/;
-Watch emulator images are in public/screenshots/watch-0.3.0/. Each directory
-includes provenance notes. Historical CLI 0.10.0 assets remain unchanged.
-Run npm run check and npm run build before reviewing the generated dist/.
-This update does not deploy to Cloudflare.
-
-## Branding preview (2026-11-29)
-
-The header and footer share the small underlined monospace 2FA wordmark.
-`BrandAnimation.astro` handles theme-aware original media, independent pause,
-MP4 fallback, reduced-motion PNGs and deferred Watch loading. Asset provenance
-is recorded in `public/branding/README.md`. Real application screenshots remain.
-`ThemeInit.astro` applies the saved theme before media selection.
-
-Development status is recorded separately from released features in
-`Roadmap.astro`: Desktop release 0.11.0 and Watch development milestone 0.3.0.
-The unreleased Desktop and Watch transfer work is described using pinned
-upstream sources linked from that section. Transfer remains unavailable.
-
-Local review: `npm run dev -- --host 127.0.0.1`, then open
-http://127.0.0.1:4321/. Production output: `npm run build` produces `dist/`;
-upload that directory manually to Cloudflare. No deployment is performed.
-
-Validation: `npm run check`, `npm run build`; Chrome at 375px and 1440px,
-light/dark, both pause controls, clipboard, internal links, reduced motion,
-initial saved-theme selection, auto theme changes and forced MP4 playback.
-Watch requests are deferred until the section approaches the viewport. There
-is no existing test script in package.json. Local browser scripts, screenshots
-and JSON reports are kept in ignored `.preview-qa/`; tools in `.local-tools/`.
-Browser coverage is Chrome only; forced MP4 checks do not replace native
-Safari/Firefox testing. The private reference preview could not be accessed;
-implementation follows the owner's written specification and original media.
+These checks concern the website, not application security or installer acceptance.
+Native Safari/Firefox, screen readers and independent translation review were
+not performed. The source release records the application's own acceptance.

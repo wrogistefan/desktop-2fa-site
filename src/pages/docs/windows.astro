@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DocContent from '../../components/DocContent.astro';
+import { translator } from '../../i18n';
+const t = translator('en');
+---
+<BaseLayout title={t('windowsGuide')}><DocContent doc="windows" /></BaseLayout>

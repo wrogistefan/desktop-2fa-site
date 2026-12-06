@@ -1,0 +1,23 @@
+---
+import { getLanguage, languages, languageCodes, localPath, unlocalizedPath, translator } from '../i18n';
+const current = getLanguage(Astro.url.pathname);
+const t = translator(current);
+const path = unlocalizedPath(Astro.url.pathname);
+---
+<nav class="language-switch" aria-label={t('language')}>
+  {languageCodes.map(lang => <a href={localPath(lang, path)} lang={lang} hreflang={lang} aria-current={lang === current ? 'page' : undefined}>{languages[lang]}</a>)}
+</nav>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.language-switch a').forEach(link => {
+    link.addEventListener('click', () => {
+      try { localStorage.setItem('desktop2fa-language', link.hreflang); }
+      catch {
+        const target = new URL(link.href);
+        if (target.pathname === '/') {
+          target.searchParams.set('lang', link.hreflang);
+          link.href = target.href;
+        }
+      }
+    });
+  });
+</script>

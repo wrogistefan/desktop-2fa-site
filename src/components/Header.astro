@@ -2,37 +2,42 @@
 import ThemeToggle from './ThemeToggle.astro';
 import Brand from './Brand.astro';
 import BrandAnimation from './BrandAnimation.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { getLanguage, localPath, translator } from '../i18n';
+import { release } from '../data/release';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
 ---
 <header class="hero" role="banner">
-  <div class="brand-navigation"><Brand /><ThemeToggle /></div>
+  <div class="brand-navigation"><Brand /><div class="site-controls"><LanguageSwitch /><ThemeToggle /></div></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow release-eyebrow">Available now · Desktop-2FA 0.11.0</p>
-      <h1 class="hero-title">Two-factor codes, generated offline.</h1>
-      <p class="hero-subheading">An authenticator for your terminal. Manage your accounts, see when codes expire, and keep your secrets in an encrypted vault on your computer.</p>
-      <nav class="hero-actions" aria-label="Primary actions">
-        <a href="/#install" class="btn btn-primary">Install Desktop‑2FA</a>
-        <a href="/#terminal-ui" class="btn btn-secondary">See the terminal UI</a>
+      <p class="eyebrow release-eyebrow">{t('available')} · Desktop-2FA {release.version}</p>
+      <h1 class="hero-title">{t('title')}</h1>
+      <p class="hero-subheading">{t('intro')}</p>
+      <nav class="hero-actions" aria-label={t('install')}>
+        <a href={release.installer} class="btn btn-primary">{t('download')}</a>
+        <a href={localPath(lang, '/#desktop-app')} class="btn btn-secondary">{t('seeApp')}</a>
       </nav>
-      <div class="install-snippet" aria-label="Installation command">
-        <code>pip install desktop-2fa</code>
-        <button type="button" id="copy-install" aria-label="Copy installation command">Copy</button>
+      <p class="muted">{t('noPython')} · <a href={localPath(lang, '/#install')}>{t('install')}</a></p>
+      <div class="install-snippet" aria-label={t('pythonInstall')}>
+        <code>pip install desktop-2fa==1.0.0</code>
+        <button type="button" id="copy-install" data-success={t('copied')} data-failure={t('copyFailed')}>{t('copy')}</button>
       </div>
       <p id="copy-status" class="muted" role="status" aria-live="polite"></p>
-      <p class="muted">Free &amp; open source · <a href="https://pypi.org/project/desktop-2fa/">PyPI</a> · <a href="https://github.com/wrogistefan/desktop-2fa/releases">Releases</a></p>
-      <p class="section-links hero-links"><a href="/#ecosystem">Explore the ecosystem</a><a href="/docs/">Documentation</a><a href="/#development-status">Development status</a></p>
+      <p class="muted">{t('free')} · <a href="https://pypi.org/project/desktop-2fa/1.0.0/">PyPI</a> · <a href={release.url}>{t('releases')}</a></p>
+      <p class="section-links hero-links"><a href={localPath(lang, '/#ecosystem')}>{t('ecosystem')}</a><a href={localPath(lang, '/docs/')}>{t('docs')}</a><a href={localPath(lang, '/#development-status')}>{t('status')}</a></p>
     </div>
-    <BrandAnimation name="living-totp" label="Offline TOTP animation" />
+    <BrandAnimation name="living-totp" label={t('title')} />
   </div>
 </header>
 <script>
-  document.getElementById('copy-install')?.addEventListener('click', async () => {
+  document.getElementById('copy-install')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
     const status = document.getElementById('copy-status')!;
     try {
-      await navigator.clipboard.writeText('pip install desktop-2fa');
-      status.textContent = 'Installation command copied.';
-    } catch {
-      status.textContent = 'Copy unavailable. Select the command and copy it manually.';
-    }
+      await navigator.clipboard.writeText('pip install desktop-2fa==1.0.0');
+      status.textContent = button.dataset.success!;
+    } catch { status.textContent = button.dataset.failure!; }
   });
 </script>

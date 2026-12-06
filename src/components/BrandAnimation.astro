@@ -1,4 +1,5 @@
 ---
+import { getLanguage, translator } from '../i18n';
 interface Props {
   name: 'living-totp' | 'desktop-to-watch-refined';
   label: string;
@@ -6,18 +7,19 @@ interface Props {
   caption?: string;
 }
 const { name, label, lazy = false, caption } = Astro.props;
+const t = translator(getLanguage(Astro.url.pathname));
 ---
-<figure class="brand-animation" data-animation={name} data-lazy={lazy}>
+<figure class="brand-animation" data-animation={name} data-lazy={lazy} data-play={t('play')} data-pause={t('pause')} data-reduced={t('reduced')} data-failed={t('videoFailed')}>
   <div class="animation-stage">
     <img class="animation-still" width="960" height="720" alt={label} hidden />
     <video aria-label={label} width="960" height="720" muted loop playsinline preload="none" hidden></video>
   </div>
   <div class="animation-controls">
     {caption && <figcaption>{caption}</figcaption>}
-    <button type="button" class="animation-toggle" aria-label={`Pause ${label}`} disabled>Pause animation</button>
+    <button type="button" class="animation-toggle" aria-label={`${t('pause')}: ${label}`} disabled>{t('pause')}</button>
     <span class="animation-status" role="status"></span>
   </div>
-  <noscript><p class="muted">Animation requires JavaScript.</p></noscript>
+  <noscript><p class="muted">{t('noJs')}</p></noscript>
 </figure>
 <script>
   const scheme = matchMedia('(prefers-color-scheme: dark)');
@@ -34,8 +36,8 @@ const { name, label, lazy = false, caption } = Astro.props;
     let revision = 0;
     const updateButton = () => {
       const stopped = video.paused;
-      button.textContent = stopped ? 'Play animation' : 'Pause animation';
-      button.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'} ${label}`);
+      button.textContent = (stopped ? figure.dataset.play : figure.dataset.pause)!;
+      button.setAttribute('aria-label', `${button.textContent}: ${label}`);
     };
     const play = () => {
       if (!paused && !motion.matches) void video.play().catch(() => updateButton());
@@ -56,7 +58,7 @@ const { name, label, lazy = false, caption } = Astro.props;
       still.hidden = false;
       video.hidden = true;
       button.disabled = motion.matches;
-      status.textContent = motion.matches ? 'Static frame · Reduced motion' : '';
+      status.textContent = motion.matches ? figure.dataset.reduced! : '';
       if (motion.matches) return;
       for (const format of ['webm', 'mp4']) {
         const source = document.createElement('source');
@@ -78,7 +80,7 @@ const { name, label, lazy = false, caption } = Astro.props;
         video.hidden = true;
         still.hidden = false;
         button.disabled = true;
-        status.textContent = 'Static frame · Video unavailable';
+        status.textContent = figure.dataset.failed!;
       };
     };
     video.addEventListener('play', updateButton);

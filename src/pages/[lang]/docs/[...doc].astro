@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DocContent from '../../../components/DocContent.astro';
+import { languageCodes, docs, docTitles, translator } from '../../../i18n';
+export function getStaticPaths() {
+  return languageCodes.filter(lang => lang !== 'en').flatMap(lang => [undefined, ...docs].map(doc => ({ params: { lang, doc }, props: { lang, doc } })));
+}
+const { lang, doc } = Astro.props;
+const t = translator(lang);
+---
+<BaseLayout title={t(doc ? docTitles[doc] : 'docs')}><DocContent doc={doc} /></BaseLayout>

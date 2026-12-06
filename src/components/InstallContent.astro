@@ -1,0 +1,16 @@
+---
+import { getLanguage, localPath, translator } from '../i18n';
+import { release } from '../data/release';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+---
+<h3>{t('noPython')}</h3>
+<p>{t('windowsBody')}</p>
+<p><a class="btn btn-primary" href={release.installer}>{t('download')}</a></p>
+<p class="muted">{t('unsigned')}</p>
+<p><a href={release.checksums}>{t('checksums')}</a> · <a href={release.url}>{t('releases')}</a> · <a href={localPath(lang, '/docs/windows')}>{t('windowsGuide')}</a></p>
+<h3>{t('pythonInstall')}</h3><p>{t('terminalBody')}</p>
+<pre><code>python -m pip install desktop-2fa==1.0.0</code></pre>
+<pre><code>pipx install desktop-2fa==1.0.0</code></pre>
+<pre><code>d2fa --version
+d2fa ui</code></pre>

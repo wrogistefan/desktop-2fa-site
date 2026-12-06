@@ -1,0 +1,48 @@
+---
+import { getLanguage, languageCodes, localPath, unlocalizedPath, translator } from '../i18n';
+import { release } from '../data/release';
+interface Props { title?: string }
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+const title = `${Astro.props.title ?? t('title')} · Desktop-2FA`;
+const path = unlocalizedPath(Astro.url.pathname);
+const canonical = new URL(localPath(lang, path), Astro.site).href;
+const locales = { en: 'en_US', pl: 'pl_PL', de: 'de_DE', it: 'it_IT', ja: 'ja_JP' };
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={t('intro')} />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Łukasz Perek" />
+<meta name="theme-color" content="#0f172a" />
+<link rel="canonical" href={canonical} />
+{languageCodes.map(code => <link rel="alternate" hreflang={code} href={new URL(localPath(code, path), Astro.site).href} />)}
+<link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site).href} />
+<link rel="icon" href="/branding/d2fa-logo.png" type="image/png" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={t('intro')} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={locales[lang]} />
+{languageCodes.filter(code => code !== lang).map(code => <meta property="og:locale:alternate" content={locales[code]} />)}
+<meta property="og:image" content="https://desktop-2fa.org/branding/d2fa-logo.png" />
+<meta property="og:image:alt" content="Desktop-2FA · d2FA" />
+<meta property="og:image:width" content="1254" />
+<meta property="og:image:height" content="1254" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={t('intro')} />
+<meta name="twitter:image" content="https://desktop-2fa.org/branding/d2fa-logo.png" />
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Desktop-2FA',
+  applicationCategory: 'SecurityApplication', operatingSystem: 'Windows 11 x64',
+  softwareVersion: release.version, datePublished: release.date, inLanguage: lang,
+  description: t('intro'), url: new URL(localPath(lang), Astro.site).href,
+  downloadUrl: release.installer, releaseNotes: release.url,
+  image: 'https://desktop-2fa.org/branding/d2fa-logo.png',
+  screenshot: 'https://desktop-2fa.org/screenshots/windows-v1/03-accounts-en.png',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  creator: { '@type': 'Person', name: 'Łukasz Perek' },
+}).replace(/</g, '\\u003c')} />

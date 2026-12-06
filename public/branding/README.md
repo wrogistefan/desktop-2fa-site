@@ -1,5 +1,15 @@
 # Branding media provenance
 
+## Release 1.0 logo
+
+`d2fa-logo.png` is the project owner's original `logo poprawione.png`, supplied
+on 6 December 2026. The PNG bytes are unchanged. Header/footer display a CSS
+viewport around the badge to avoid the original black margins; no replacement
+logo was generated. The same original is used for the favicon and social image.
+Existing animation files and light/dark theme treatments are retained.
+
+## Existing animations
+
 Original media supplied by the project owner on 2026-11-29:
 
 - `Desktop-2FA-hero-animations.zip`: only `living-totp-{dark,light}.{webm,mp4}` retained.

@@ -1,0 +1,6 @@
+---
+import { getLanguage, translator, type Message } from '../i18n';
+const t = translator(getLanguage(Astro.url.pathname));
+const questions: [Message, Message][] = [['syncQ', 'syncA'], ['passwordQ', 'recovery'], ['platformsQ', 'platformsA'], ['qr', 'qrBody'], ['upgradeQ', 'upgrade'], ['watch', 'transferBody']];
+---
+<dl>{questions.map(([question, answer]) => <><dt>{t(question)}</dt><dd>{t(answer)}</dd></>)}</dl>
