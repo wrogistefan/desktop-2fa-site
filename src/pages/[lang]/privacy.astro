@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PrivacyContent from '../../components/PrivacyContent.astro';
+import { languageCodes, translator } from '../../i18n';
+export function getStaticPaths() {
+  return languageCodes.filter(lang => lang !== 'en').map(lang => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+<BaseLayout title={t('privacyPolicy')}><PrivacyContent /></BaseLayout>

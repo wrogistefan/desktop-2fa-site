@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PrivacyContent from '../components/PrivacyContent.astro';
+import { translator } from '../i18n';
+const t = translator('en');
+---
+<BaseLayout title={t('privacyPolicy')}><PrivacyContent /></BaseLayout>
