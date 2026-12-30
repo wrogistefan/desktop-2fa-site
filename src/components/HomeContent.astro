@@ -8,6 +8,7 @@ import { getLanguage, localPath, translator, type Message } from '../i18n';
 import { landingCopy } from '../i18n/landing';
 import { landingPoints } from '../i18n/landingPoints';
 import { release } from '../data/release';
+import { screenshotPath } from '../data/screenshots';
 const lang = getLanguage(Astro.url.pathname);
 const t = translator(lang);
 const c = landingCopy(lang);
@@ -36,7 +37,7 @@ const questions: [Message, Message][] = [['syncQ', 'syncA'], ['passwordQ', 'reco
   <p class="product-meta">{t('free')} <span>·</span> {t('noPython')}<br /><a href={path('/docs/cli')}>{c('cliTag')}</a> <span>·</span> <a href={apiSource}>{c('apiTag')}</a></p>
   <figure id="product" class="product-shot">
     <div class="shot-chrome"><span aria-hidden="true" class="chrome-mark">▣</span> Desktop-2FA <span class="chrome-right" aria-hidden="true">— &nbsp; □ &nbsp; ×</span></div>
-    <a href={`/screenshots/windows-v1/${lang === 'pl' ? '11-accounts-pl' : '03-accounts-en'}.png`} aria-label={t('accounts')}><img src={`/screenshots/windows-v1/${lang === 'pl' ? '11-accounts-pl' : '03-accounts-en'}.png`} alt={t('accounts')} width="1100" height="740" fetchpriority="high" /></a>
+    <a href={screenshotPath(lang, '03-accounts')} aria-label={t('accounts')}><img src={screenshotPath(lang, '03-accounts')} alt={t('accounts')} width="1366" height="768" fetchpriority="high" /></a>
     <figcaption>{t('screenshotNote')}</figcaption>
   </figure>
 </section>
@@ -47,7 +48,7 @@ const questions: [Message, Message][] = [['syncQ', 'syncA'], ['passwordQ', 'reco
 </section>
 <section id="desktop-app" class="product-section" aria-labelledby="daily-heading">
   <div class="section-heading"><div><p class="product-eyebrow">{c('dailyLabel')}</p><h2 id="daily-heading">{c('daily')}</h2></div><a href={path('/docs/windows')}>{t('windowsGuide')}</a></div>
-  <div class="workflow-grid">{([{file: '05-qr-en', title: 'qr', body: 'qr'}, {file: '06-backups-en', title: 'backup', body: 'restore'}] as const).map(({file, title, body}) => <article class="workflow-card"><div class="workflow-copy"><h3>{t(title)}</h3><ul class="benefit-points">{points(body).map(point => <li>{point}</li>)}</ul></div><a href={`/screenshots/windows-v1/${file}.png`}><img src={`/screenshots/windows-v1/${file}.png`} alt={t(title)} width="1100" height="740" loading="lazy" /></a></article>)}</div>
+  <div class="workflow-grid">{([{file: '05-qr', title: 'qr', body: 'qr'}, {file: '06-backups', title: 'backup', body: 'restore'}] as const).map(({file, title, body}) => <article class="workflow-card"><div class="workflow-copy"><h3>{t(title)}</h3><ul class="benefit-points">{points(body).map(point => <li>{point}</li>)}</ul></div><a href={screenshotPath(lang, file)}><img src={screenshotPath(lang, file)} alt={t(title)} width="1366" height="768" loading="lazy" /></a></article>)}</div>
   <p class="product-note">{t('screenshotNote')}</p>
 </section>
 <section id="security" class="product-section trust-panel" aria-labelledby="trust-heading">

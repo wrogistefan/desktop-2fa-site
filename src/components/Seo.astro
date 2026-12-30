@@ -1,6 +1,7 @@
 ---
 import { getLanguage, languageCodes, localPath, unlocalizedPath, translator } from '../i18n';
 import { release } from '../data/release';
+import { screenshotPath } from '../data/screenshots';
 import { landingCopy } from '../i18n/landing';
 interface Props { title?: string }
 const lang = getLanguage(Astro.url.pathname);
@@ -45,7 +46,7 @@ const locales = { en: 'en_US', pl: 'pl_PL', de: 'de_DE', it: 'it_IT', ja: 'ja_JP
   description: t('intro'), url: new URL(localPath(lang), Astro.site).href,
   downloadUrl: release.store, releaseNotes: 'https://github.com/wrogistefan/desktop-2fa/releases',
   image: 'https://desktop-2fa.org/branding/d2fa-logo.png',
-  screenshot: 'https://desktop-2fa.org/screenshots/windows-v1/03-accounts-en.png',
+  screenshot: new URL(screenshotPath(lang, '03-accounts'), Astro.site).href,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   license: 'https://opensource.org/license/mit',
   creator: { '@type': 'Person', name: 'Łukasz Perek' },

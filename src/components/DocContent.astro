@@ -3,6 +3,7 @@ import InstallContent from './InstallContent.astro';
 import FaqContent from './FaqContent.astro';
 import { getLanguage, localPath, translator, docs, docTitles, type Doc, type Message } from '../i18n';
 import { release } from '../data/release';
+import { screenshotPath, screenshotSource } from '../data/screenshots';
 import { marked, Renderer } from 'marked';
 import changelog from '../data/changelog-v1.0.0.md?raw';
 interface Props { doc?: Doc }
@@ -75,8 +76,8 @@ d2fa --vault ./work.d2fa backup
 d2fa --vault ./work.d2fa export ./backup.d2fa
 d2fa --vault ./recovered.d2fa import ./backup.d2fa</code></pre>}
     {(doc === 'faq') && <FaqContent />}
-    {(doc === 'ui-report' || doc === 'windows') && <div class="screenshot-grid">{['03-accounts-en', '05-qr-en', '06-backups-en', '09-about-en'].map((file, index) => <figure class="screenshot-card"><a href={`/screenshots/windows-v1/${file}.png`}><img src={`/screenshots/windows-v1/${file}.png`} alt={t((['accounts', 'qr', 'backup', 'windows'] as const)[index])} loading="lazy" /></a></figure>)}</div>}
-    <p><a href={`${release.source}${sources[doc]}`} lang="en">{t('upstream')}</a></p>
+    {(doc === 'ui-report' || doc === 'windows') && <div class="screenshot-grid">{(['03-accounts', '05-qr', '06-backups', '09-about'] as const).map((file, index) => <figure class="screenshot-card"><a href={screenshotPath(lang, file)}><img src={screenshotPath(lang, file)} alt={t((['accounts', 'qr', 'backup', 'windows'] as const)[index])} loading="lazy" /></a></figure>)}</div>}
+    <p><a href={doc === 'ui-report' ? screenshotSource : release.source + sources[doc]} lang="en">{t('upstream')}</a></p>
     {(doc === 'changelog' || doc === 'ui-report') && <p><a href={release.url}>{t('releases')}</a></p>}
     {doc === 'changelog' && <details class="upstream-changelog"><summary>{t('upstream')}</summary><div lang="en" class="changelog-content" set:html={changelogHtml} /></details>}
   </>}
