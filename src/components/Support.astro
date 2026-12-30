@@ -1,32 +1,24 @@
-<!--
-  Support section
--->
-
-<section aria-labelledby="support-heading">
-  <h2 id="support-heading">Support the Project</h2>
-  <p>
-    Desktop-2FA is the open-source foundation of a local-first authentication ecosystem. If you find it
-    useful and want to support ongoing development, you can do so
-    through the platforms below.
-  </p>
-
-  <div class="features-grid">
-    <article class="feature">
-      <h3 class="feature-title">Ko‑fi</h3>
-      <p class="feature-desc">One‑time or recurring support.</p>
-      <p><a href="https://ko-fi.com/lukaszperek" target="_blank" rel="noopener">ko-fi.com/lukaszperek</a></p>
-    </article>
-
-    <article class="feature">
-      <h3 class="feature-title">Buy Me a Coffee</h3>
-      <p class="feature-desc">Simple way to support the project.</p>
-      <p><a href="https://buymeacoffee.com/lukaszperek" target="_blank" rel="noopener">buymeacoffee.com/lukaszperek</a></p>
-    </article>
-
-    <article class="feature">
-      <h3 class="feature-title">AirTM</h3>
-      <p class="feature-desc">Direct support via AirTM.</p>
-      <p><a href="https://airtm.me/lukper" target="_blank" rel="noopener">airtm.me/lukper</a></p>
-    </article>
-  </div>
+﻿---
+import { getLanguage } from '../i18n';
+import { supportCopy } from '../i18n/support';
+const c = supportCopy(getLanguage(Astro.url.pathname));
+// Links listed in the project README, under "Support the Project".
+const platforms = [
+  { name: 'Ko-fi', url: 'https://ko-fi.com/lukaszperek' },
+  { name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/lukaszperek' },
+  { name: 'AirTM', url: 'https://airtm.me/lukper' },
+];
+---
+<section id="support" class="product-section support-section" aria-labelledby="support-heading">
+  <h2 id="support-heading">{c('title')}</h2>
+  <p class="section-intro">{c('intro')}</p>
+  <ul class="support-platforms">
+    {platforms.map(({ name, url }) => <li><a class="btn btn-secondary" href={url}>{c('action')} {name}<span aria-hidden="true"> ↗</span></a></li>)}
+  </ul>
+  <p class="product-note">{c('sponsor')} <a href="https://github.com/wrogistefan/desktop-2fa#support-the-project">{c('source')}</a></p>
 </section>
+<style>
+  .support-platforms { display:flex; flex-wrap:wrap; gap:12px; list-style:none; padding:0; margin:0 0 24px; }
+  .support-platforms li { max-width:100%; }
+  @media (max-width:600px) { .support-platforms { flex-direction:column; }.support-platforms a { width:100%; } }
+</style>

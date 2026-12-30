@@ -1,4 +1,4 @@
-﻿# desktop-2fa-site
+# desktop-2fa-site
 
 Astro static site for [Desktop-2FA](https://desktop-2fa.org/).
 
@@ -102,3 +102,32 @@ does not deploy or change hosting configuration.
 These checks concern the website, not application security or installer acceptance.
 Native Safari/Firefox, screen readers and independent translation review were
 not performed. The source release records the application's own acceptance.
+
+## Microsoft Store announcement (9 December 2026)
+
+Microsoft Store is now the primary Windows download channel:
+https://apps.microsoft.com/detail/9PJ2PJ2TS8K3
+Native Store link: `ms-windows-store://pdp/?productid=9PJ2PJ2TS8K3`.
+Availability was reported by the project owner; the Store listing could not be
+independently rendered by the research tool. The app version in the listing was
+not verified; the historical GitHub/PyPI 1.0.0 baseline remains unchanged.
+
+All five languages include the launch news, Store links, and the distinction
+between Store-signed MSIX packages and the unsigned historical GitHub EXE.
+Microsoft documents Store signing at
+https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/app-certification-process
+Signing establishes package origin/integrity, not an application security audit.
+No automatic vault migration or equivalence of install paths is promised.
+This update is for local review only; production deployment is not performed.
+
+Verification for this update: Astro check completed with 0 errors/warnings/hints;
+build generated 60 pages. Headless Chrome checked 50 views (5 languages, home
+and install/windows/security/changelog guides, at 375px and 1440px): HTTP 200,
+Store links present, native Store link on each home page, no horizontal overflow.
+Polish home/news screenshots are in the ignored .preview-qa/store-*.png files.
+The Store protocol handler and actual Store installation were not executed.
+
+Product labels, footer, general guides and SEO no longer present 1.0.0 as the
+current Store version. General PyPI/release links are unversioned. Remaining
+1.0.0 references identify the historical release, screenshots or the exact
+unsigned GitHub EXE and its checksum; these are intentionally preserved.

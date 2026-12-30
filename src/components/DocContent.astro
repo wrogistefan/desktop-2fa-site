@@ -10,13 +10,13 @@ const { doc } = Astro.props;
 const lang = getLanguage(Astro.url.pathname);
 const t = translator(lang);
 const paragraphs: Record<Doc, Message[]> = {
-  install: ['installSteps', 'platformsA', 'upgrade'],
-  windows: ['windowsBody', 'installSteps', 'createBody', 'paths', 'qrBody', 'qrLimits', 'accountsBody', 'backupBody', 'session', 'fiveBody', 'upgrade', 'recovery'],
+  install: ['platformsA', 'upgrade'],
+  windows: ['windowsBody', 'storeSteps', 'storeTrust', 'installSteps', 'createBody', 'paths', 'qrBody', 'qrLimits', 'accountsBody', 'backupBody', 'session', 'fiveBody', 'upgrade', 'recovery'],
   cli: ['terminalBody', 'cliBody', 'paths', 'textualDetails', 'cliOutput', 'passwordFiles', 'session', 'recovery'],
-  security: ['crypto', 'passwordPolicy', 'vaultLimits', 'session', 'threat', 'recovery'],
+  security: ['storeTrust', 'crypto', 'passwordPolicy', 'vaultLimits', 'session', 'threat', 'recovery'],
   vault: ['vaultBody', 'paths', 'createBody', 'vaultLimits', 'backupBody', 'upgrade', 'recovery'],
   ux: ['createBody', 'accountsBody', 'qrBody', 'qrLimits', 'vaultLimits', 'session', 'fiveBody', 'syncA'],
-  faq: [], changelog: ['releaseBody', 'upgrade', 'historyBody', 'transferBody'],
+  faq: [], changelog: ['storeBody', 'storeTrust', 'releaseBody', 'upgrade', 'historyBody', 'transferBody'],
   'ui-report': ['screenshotNote', 'validation', 'terminalNote'],
 };
 const sources: Record<Doc, string> = {
@@ -53,8 +53,8 @@ const changelogHtml = doc === 'changelog' ? marked.parse(changelog, { renderer }
   {!doc ? <><p>{t('docsIntro')}</p><ul class="docs-links">{docs.map(item => <li><a href={localPath(lang, `/docs/${item}`)}>{t(docTitles[item])}</a></li>)}</ul></> : <>
     {(doc === 'install') && <InstallContent />}
     {paragraphs[doc].map((key) => <>{headings[key] && <h2>{t(headings[key]!)}</h2>}<p>{t(key)}</p></>)}
-    {(doc === 'windows') && <p><a class="btn btn-primary" href={release.installer}>{t('download')}</a></p>}
-    {(doc === 'windows' || doc === 'security') && <p>{t('unsigned')}</p>}
+    {(doc === 'windows') && <p><a class="btn btn-primary" href={release.store}>{t('storeDownload')}</a></p>}
+    {(doc === 'windows' || doc === 'security') && <><h2>{t('githubAlternative')}</h2><p><a href={release.installer}>{t('githubAlternative')}</a></p><p>{t('unsigned')}</p></>}
     {(doc === 'windows' || doc === 'install') && <><p><a href={release.checksums}>{t('checksums')}</a> · <a href={release.url}>{t('releases')}</a></p><pre><code>Get-FileHash .\Desktop2FA-1.0.0-win11-x64-setup.exe -Algorithm SHA256</code></pre><p>SHA256: <code>{release.sha256}</code></p></>}
     {(doc === 'cli') && <><h2 id="terminal-ui">{t('terminal')}</h2><pre><code>d2fa ui</code></pre><h2>{t('cli')}</h2><pre><code>d2fa --help
 d2fa vault init

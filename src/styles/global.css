@@ -699,3 +699,9 @@ body { background: var(--color-bg); }
   .site-controls { width: 100%; justify-content: space-between; gap: 12px; }
   .language-switch { flex: 1 1 220px; }
 }
+
+/* Microsoft Store launch announcement. */
+.store-announcement { font-weight: 600; margin-bottom: 16px; }
+.store-news { border: 1px solid var(--color-border); border-radius: 16px; padding: clamp(20px, 4vw, 40px); margin-block: 32px 48px; }
+.store-news h2 { margin-top: 12px; }
+.store-news .hero-actions { flex-wrap: wrap; }

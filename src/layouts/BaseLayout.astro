@@ -6,11 +6,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AfterFooterDocsLinks from '../components/AfterFooterDocsLinks.astro';
 import Seo from '../components/Seo.astro';
-import { getLanguage } from '../i18n';
+import { getLanguage, unlocalizedPath } from '../i18n';
+import '../styles/landing.css';
+const isHome = unlocalizedPath(Astro.url.pathname) === '/';
 interface Props { title?: string }
 ---
 <!doctype html>
 <html lang={getLanguage(Astro.url.pathname)}>
   <head><Seo title={Astro.props.title} /><LanguageInit /><ThemeInit /></head>
-  <body><div class="page"><main class="page-main"><Header /><div class="container"><slot /><AfterFooterDocsLinks /><Footer /></div></main></div></body>
+  <body class:list={{ 'landing': isHome }}><div class="page"><main class="page-main">{!isHome && <Header />}<div class="container"><slot />{!isHome && <AfterFooterDocsLinks />}<Footer /></div></main></div></body>
 </html>

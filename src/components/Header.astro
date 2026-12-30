@@ -12,20 +12,21 @@ const t = translator(lang);
   <div class="brand-navigation"><Brand /><div class="site-controls"><LanguageSwitch /><ThemeToggle /></div></div>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow release-eyebrow">{t('available')} · Desktop-2FA {release.version}</p>
+      <p class="eyebrow release-eyebrow">{t('storeNews')}</p>
+      <p class="store-announcement"><a href={localPath(lang, '/#store-news')}>{t('storeTitle')}</a></p>
       <h1 class="hero-title">{t('title')}</h1>
       <p class="hero-subheading">{t('intro')}</p>
       <nav class="hero-actions" aria-label={t('install')}>
-        <a href={release.installer} class="btn btn-primary">{t('download')}</a>
+        <a href={release.store} class="btn btn-primary">{t('storeDownload')}</a>
         <a href={localPath(lang, '/#desktop-app')} class="btn btn-secondary">{t('seeApp')}</a>
       </nav>
       <p class="muted">{t('noPython')} · <a href={localPath(lang, '/#install')}>{t('install')}</a></p>
       <div class="install-snippet" aria-label={t('pythonInstall')}>
-        <code>pip install desktop-2fa==1.0.0</code>
+        <code>pip install desktop-2fa</code>
         <button type="button" id="copy-install" data-success={t('copied')} data-failure={t('copyFailed')}>{t('copy')}</button>
       </div>
       <p id="copy-status" class="muted" role="status" aria-live="polite"></p>
-      <p class="muted">{t('free')} · <a href="https://pypi.org/project/desktop-2fa/1.0.0/">PyPI</a> · <a href={release.url}>{t('releases')}</a></p>
+      <p class="muted">{t('free')} · <a href="https://pypi.org/project/desktop-2fa/">PyPI</a> · <a href="https://github.com/wrogistefan/desktop-2fa/releases">{t('releases')}</a></p>
       <p class="section-links hero-links"><a href={localPath(lang, '/#ecosystem')}>{t('ecosystem')}</a><a href={localPath(lang, '/docs/')}>{t('docs')}</a><a href={localPath(lang, '/#development-status')}>{t('status')}</a></p>
     </div>
     <BrandAnimation name="living-totp" label={t('title')} />
@@ -36,7 +37,7 @@ const t = translator(lang);
     const button = event.currentTarget as HTMLButtonElement;
     const status = document.getElementById('copy-status')!;
     try {
-      await navigator.clipboard.writeText('pip install desktop-2fa==1.0.0');
+      await navigator.clipboard.writeText('pip install desktop-2fa');
       status.textContent = button.dataset.success!;
     } catch { status.textContent = button.dataset.failure!; }
   });
