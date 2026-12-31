@@ -1,0 +1,78 @@
+---
+import { getLanguage } from '../i18n';
+import { watchCopy, watchRelease } from '../i18n/watch';
+const w = watchCopy(getLanguage(Astro.url.pathname));
+const images = '/screenshots/watch-0.4.0/';
+---
+<section id="watch" class="product-section watch-update" aria-labelledby="watch-progress-heading">
+  <p class="product-eyebrow">D2FA WATCH · WEAR OS · 0.4.0</p>
+  <p class="product-note"><time datetime="2026-12-31">{w('update')}</time></p>
+  <span class="availability">{w('badge')}</span>
+  <h2 id="watch-progress-heading">{w('heading')}</h2>
+  <p class="section-intro">{w('intro')}</p>
+  <div class="watch-actions"><a class="btn btn-primary" href={watchRelease.url}>{w('release')}</a><a href={watchRelease.source + 'docs/testing/paired-transfer-attempt-2026-12-30.md'}>{w('report')}</a></div>
+  <p class="product-note"><a href={watchRelease.issue}>{w('issue')}</a> · <a href={watchRelease.inputIssue}>{w('inputLink')}</a></p>
+
+  <div class="watch-design-panel">
+    <h3>{w('design')}</h3>
+    <div class="watch-design-grid">
+      {(['round', 'square'] as const).map(shape => <figure><img src={images + `design-${shape}.png`} width="289" height="289" loading="lazy" decoding="async" alt={`${w('design')} · ${w(shape)}`} /><figcaption>{w(shape)}</figcaption></figure>)}
+    </div>
+    <p class="product-note">{w('designNote')}</p>
+  </div>
+
+  <div class="watch-native-panel">
+    <div><h3>{w('native')}</h3><p>{w('features')}</p><p class="product-note">{w('nativeNote')}</p></div>
+    <div class="watch-native-grid">
+      {(['round', 'square'] as const).map(shape => <figure><a href={images + `native-card-${shape}.png`}><img src={images + `native-card-${shape}.png`} width={shape === 'round' ? 328 : 372} height="252" loading="lazy" decoding="async" alt={`${w('native')} · ${w(shape)} · Synthetic example`} /></a><figcaption>{w(shape)}</figcaption></figure>)}
+    </div>
+  </div>
+
+  <div class="watch-proof-layout">
+    <aside class="watch-open-issue watch-keyboard-note" aria-labelledby="watch-input-issue"><h3 id="watch-input-issue">{w('inputTitle')}</h3><p>{w('inputBody')}</p><a href={watchRelease.inputIssue}>{w('inputLink')}</a></aside>
+    <div>
+      <h3>{w('paired')}</h3>
+      <dl class="watch-stats"><div><dt>{w('accounts')}</dt><dd>50</dd></div><div><dt>{w('added')}</dt><dd>49</dd></div><div><dt>{w('skipped')}</dt><dd>1</dd></div></dl>
+      <p>{w('evidence')}</p>
+      <p class="product-note">{w('provenance')}</p>
+      <aside class="watch-open-issue" aria-labelledby="watch-issue-heading"><h4 id="watch-issue-heading">{w('openTitle')}</h4><p>{w('openBody')}</p><a href={watchRelease.issue}>{w('issue')}</a></aside>
+    </div>
+    <figure class="watch-transfer-proof"><a href={images + 'transfer-lab-50-owner.png'}><img src={images + 'transfer-lab-50-owner.png'} width="794" height="720" loading="lazy" decoding="async" alt="Windows Transfer Lab · Synthetic accounts · Confirmed saved: 49 / 1 added / skipped" /></a><figcaption>{w('paired')} · Windows Transfer Lab</figcaption></figure>
+  </div>
+
+  <div class="watch-checks"><h3>{w('tested')}</h3><p>{w('checks')}</p><p>{w('manual')}</p><div class="watch-evidence-links"><a href={watchRelease.source + 'docs/testing/release-0.4.0.md'}>{w('verification')}</a><a href={watchRelease.source + 'docs/testing/paired-transfer-attempt-2026-12-30.md'}>{w('report')}</a><a href={watchRelease.source + 'docs/session-policy.md'}>{w('policy')}</a></div></div>
+</section>
+
+<style>
+  .watch-update { border-top: 1px solid var(--color-border); margin-top: 72px; }
+  .watch-update .product-eyebrow { margin-bottom: 8px; }
+  .watch-actions, .watch-evidence-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .watch-design-panel { margin-top: 36px; border: 1px solid #263341; border-radius: 20px; padding: 32px; background: #080e16; color: #e6edf3; }
+  .watch-design-panel h3 { text-align: center; }
+  .watch-design-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 720px; margin: 24px auto; }
+  .watch-update figure { margin: 0; min-width: 0; }
+  .watch-design-grid img { display: block; width: min(100%, 289px); margin: auto; }
+  .watch-update figcaption { margin-top: 12px; font-size: .8rem; color: var(--color-text-muted); }
+  .watch-design-grid figcaption { text-align: center; color: #aab7c5; }
+  .watch-design-panel > .product-note { color: #aab7c5; max-width: 740px; margin: 16px auto 0; text-align: center; }
+  .watch-native-panel { display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; margin-top: 32px; align-items: center; }
+  .watch-native-panel > div, .watch-proof-layout > div { min-width: 0; }
+  .watch-native-panel p, .watch-proof-layout p, .watch-checks p { color: var(--color-text-muted); }
+  .watch-native-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .watch-native-grid img { width: 100%; display: block; border-radius: 16px; }
+  .watch-native-grid figcaption { text-align: center; }
+  .watch-proof-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; margin-top: 56px; align-items: start; }
+  .watch-keyboard-note { grid-column: 1 / -1; margin-top: 0; }
+  .watch-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+  .watch-stats > div { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--color-border); padding-top: 14px; }
+  .watch-stats dt { font-size: .8rem; color: var(--color-text-muted); overflow-wrap: anywhere; hyphens: auto; }
+  .watch-stats dd { order: -1; font-size: 2.4rem; line-height: 1.15; font-weight: 650; color: var(--color-accent); margin: 0; }
+  .watch-open-issue { border-left: 3px solid #b98516; padding: 18px 20px; margin-top: 24px; background: var(--color-bg-elevated); border-radius: 0 12px 12px 0; }
+  .watch-open-issue h4 { margin: 0 0 10px; font-size: 1rem; }
+  .watch-open-issue p { font-size: .9rem; overflow-wrap: anywhere; hyphens: auto; }
+  .watch-transfer-proof img { display: block; width: 100%; border: 1px solid var(--color-border); border-radius: 12px; }
+  .watch-checks { margin-top: 36px; border-top: 1px solid var(--color-border); padding-top: 28px; }
+  .watch-evidence-links a { font-size: .9rem; }
+  @media (max-width: 800px) { .watch-native-panel, .watch-proof-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; } .watch-transfer-proof { max-width: 540px; } }
+  @media (max-width: 500px) { .watch-design-panel { padding: 24px 16px; } .watch-design-grid { grid-template-columns: 1fr; } .watch-native-grid { gap: 10px; } .watch-stats dd { font-size: 2rem; } .watch-actions { align-items: flex-start; flex-direction: column; } }
+</style>

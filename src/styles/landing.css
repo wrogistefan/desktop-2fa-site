@@ -85,3 +85,5 @@
 .trust-details .benefit-points { font-size:.9rem; }
 .landing .principle-strip { gap:16px 34px; }
 @media (max-width:600px) { .hero-facts { gap:6px 14px; font-size:.8rem; } }
+
+.watch-card img.watch-card-preview { width:220px; max-width:100%; border-radius:20px; }

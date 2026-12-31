@@ -20,8 +20,9 @@ separate Python-package installation for Windows, macOS and Linux.
 The D2FA v1 vault format and cryptographic parameters have not changed. The
 site distinguishes GUI QR import, encrypted backup/restore and five interface
 languages from experimental Watch transfer, which is outside Windows v1.0.
-Watch retains the separately dated 0.3.0 milestone and 29 November transfer
-progress evidence; the Windows release does not establish a newer Watch release.
+Watch has a separately dated 0.4.0 experimental GitHub pre-release for synthetic
+accounts, documented below; it does not establish a production Desktop transfer
+feature or real-secret acceptance.
 
 ## Languages and routes
 
@@ -70,6 +71,35 @@ files were compared with the tag. English screenshots are clearly identified;
 Polish uses the available Polish account list. Captures demonstrate real forms,
 not execution of the installer or completed QR decoding/restore. Historical
 Textual 0.11.0 and Watch 0.3.0 images retain their separate labels/provenance.
+
+## Watch 0.4.0 progress update (31 December 2026)
+
+The active localized landing page now links the published synthetic-only
+[Watch pre-release](https://github.com/wrogistefan/desktop-2fa-watch/releases/tag/v0.4.0).
+`WatchProgress.astro` and `src/i18n/watch.ts` distinguish three sources: approved
+design mockups, actual native Compose test-card renders and the owner's unchanged
+Windows Transfer Lab screenshot. Image provenance is in
+`public/screenshots/watch-0.4.0/README.md`.
+
+The owner-run trial of 50 synthetic accounts reported 49 added / 1 skipped on
+receiver commit 8882bf5, before the native visual update. Unexpected terminal
+errors remain open in Watch #114. Manual service/account input stopping after
+one letter on Samsung is separately documented in #115. The owner deferred
+manual-entry investigation after two rejected private candidates; no 0.4.1 fix
+is published. Automated input/flag tests are not presented as vendor touch-editor
+acceptance. Current 0.4.0 JVM/device evidence is shown
+separately, without claiming a new paired transfer, full acceptance, a physical
+square-watch test or real-secret approval. The page links exact version-pinned
+reports and explains manual Connect, separate approval and remaining limits.
+The existing Desktop release/install/Store information is unchanged.
+
+All five languages include the updated Watch summary and changelog transfer
+paragraph. Only the five home and five changelog sitemap dates change. This work
+is isolated on `content/watch-0.4.0-progress`, based on the owner's existing
+`experiment/totp-branding` checkout; no remote push or production deployment is
+performed. Dependencies reuse the existing local node_modules installation.
+Current checks and local preview details are recorded in the local QA report;
+earlier verification sections below are historical evidence, not this run.
 
 ## Development and local review
 

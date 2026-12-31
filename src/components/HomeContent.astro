@@ -1,6 +1,8 @@
 ---
 import Brand from './Brand.astro';
 import Support from './Support.astro';
+import WatchProgress from './WatchProgress.astro';
+import { watchCopy, watchRelease } from '../i18n/watch';
 import LanguageSwitch from './LanguageSwitch.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import InstallContent from './InstallContent.astro';
@@ -12,6 +14,7 @@ import { screenshotPath } from '../data/screenshots';
 const lang = getLanguage(Astro.url.pathname);
 const t = translator(lang);
 const c = landingCopy(lang);
+const w = watchCopy(lang);
 const points = landingPoints(lang);
 const path = (p: string) => localPath(lang, p);
 const github = 'https://github.com/wrogistefan/desktop-2fa';
@@ -62,8 +65,9 @@ const questions: [Message, Message][] = [['syncQ', 'syncA'], ['passwordQ', 'reco
 </section>
 <section id="ecosystem" class="product-section" aria-labelledby="ecosystem-heading">
   <p class="product-eyebrow">{t('ecosystem')}</p><h2 id="ecosystem-heading">{c('ecosystem')}</h2>
-  <span id="development-status"></span><div class="ecosystem-cards"><article><span class="availability">{t('available')}</span><h3>Desktop-2FA</h3><p>{t('windowsBody')}</p><a href={path('/docs/windows')}>{t('windowsGuide')}</a><hr /><h3>{c('tools')}</h3><ul class="benefit-points">{points('cli').map(point => <li>{point}</li>)}{points('api').map(point => <li>{point}</li>)}</ul><a href={path('/docs/cli')}>{t('cli')}</a> · <a href={apiSource}>{c('apiTag')}</a></article><article class="watch-card"><div><span class="availability planned">{c('dev')} · 0.3.0</span><h3>Desktop-2FA Watch</h3><p>{t('watchBody')}</p><p>{t('transferBody')}</p><a href="https://github.com/wrogistefan/desktop-2fa-watch/tree/v0.3.0">GitHub · Watch 0.3.0</a></div><img src="/screenshots/watch-0.3.0/accounts.png" alt="Desktop-2FA Watch 0.3.0" width="480" height="480" loading="lazy" /></article></div>
+  <span id="development-status"></span><div class="ecosystem-cards"><article><span class="availability">{t('available')}</span><h3>Desktop-2FA</h3><p>{t('windowsBody')}</p><a href={path('/docs/windows')}>{t('windowsGuide')}</a><hr /><h3>{c('tools')}</h3><ul class="benefit-points">{points('cli').map(point => <li>{point}</li>)}{points('api').map(point => <li>{point}</li>)}</ul><a href={path('/docs/cli')}>{t('cli')}</a> · <a href={apiSource}>{c('apiTag')}</a></article><article class="watch-card"><div><span class="availability planned">{w('badge')} · {watchRelease.version}</span><h3>Desktop-2FA Watch</h3><p>{t('watchBody')}</p><a href="#watch">{w('details')}</a></div><img class="watch-card-preview" src="/screenshots/watch-0.4.0/native-card-round.png" alt="Desktop-2FA Watch 0.4.0 | Synthetic example" width="328" height="252" loading="lazy" /></article></div>
 </section>
+<WatchProgress />
 <Support />
 <section id="faq" class="product-section faq-section" aria-labelledby="faq-heading"><h2 id="faq-heading">{t('faq')}</h2><div>{questions.map(([q, a]) => <details><summary>{t(q)}</summary><p>{t(a)}</p></details>)}</div></section>
 <section id="install" class="product-section download-panel" aria-labelledby="download-heading"><p class="product-eyebrow">Desktop-2FA</p><h2 id="download-heading">{c('final')}</h2><p>{t('noPython')}</p><div class="product-actions"><a class="btn btn-primary" href={release.store}>{c('download')}</a><a class="btn btn-secondary" href={github}>{c('github')}</a></div><details class="install-options"><summary>{t('install')} · CLI / GitHub</summary><InstallContent /></details></section>
