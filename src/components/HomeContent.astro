@@ -1,0 +1,73 @@
+---
+import Brand from './Brand.astro';
+import Support from './Support.astro';
+import WatchProgress from './WatchProgress.astro';
+import { watchCopy, watchRelease } from '../i18n/watch';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import InstallContent from './InstallContent.astro';
+import { getLanguage, localPath, translator, type Message } from '../i18n';
+import { landingCopy } from '../i18n/landing';
+import { landingPoints } from '../i18n/landingPoints';
+import { release } from '../data/release';
+import { screenshotPath } from '../data/screenshots';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+const c = landingCopy(lang);
+const w = watchCopy(lang);
+const points = landingPoints(lang);
+const path = (p: string) => localPath(lang, p);
+const github = 'https://github.com/wrogistefan/desktop-2fa';
+const apiSource = `${release.source}src/desktop_2fa/vault/__init__.py`;
+const license = 'https://opensource.org/license/mit';
+const benefits = [['local', '◇'], ['offline', '◉'], ['backup', '↺']] as const;
+const threatPoints = t('threat').split(/(?<=[.!?。])\s+|(?<=。)/u).filter(Boolean);
+const questions: [Message, Message][] = [['syncQ', 'syncA'], ['passwordQ', 'recovery'], ['platformsQ', 'platformsA']];
+---
+<a class="landing-skip" href="#product">{t('seeApp')}</a>
+<header class="product-nav">
+  <Brand />
+  <nav aria-label={t('home')}><a href="#features">{t('features')}</a><a href="#security">{t('security')}</a><a href={path('/docs/')}>{t('docs')}</a></nav>
+  <div class="product-controls"><LanguageSwitch /><ThemeToggle /></div>
+</header>
+<section class="product-hero" aria-labelledby="product-title">
+  <a id="store-news" class="release-pill" href={release.store}><span class="window-symbol" aria-hidden="true">⊞</span> {t('storeTitle')}</a>
+  <p class="product-eyebrow">{c('label')}</p>
+  <h1 id="product-title">{c('keys')}<br /><span>{c('codes')}</span></h1>
+  <p class="product-lead"><strong class="product-promise">{c('promise')}</strong>{c('intro')}</p>
+  <ul class="hero-facts" aria-label={t('features')}><li>{c('offlineTag')}</li><li>{c('vaultTag')}</li><li>{c('cloudTag')}</li></ul>
+  <div class="product-actions"><a class="btn btn-primary" href={release.store}><span aria-hidden="true">⊞</span> {c('download')}</a><a class="btn btn-secondary" href={github}>{c('github')}</a></div>
+  <p class="product-meta">{t('free')} <span>·</span> {t('noPython')}<br /><a href={path('/docs/cli')}>{c('cliTag')}</a> <span>·</span> <a href={apiSource}>{c('apiTag')}</a></p>
+  <figure id="product" class="product-shot">
+    <div class="shot-chrome"><span aria-hidden="true" class="chrome-mark">▣</span> Desktop-2FA <span class="chrome-right" aria-hidden="true">— &nbsp; □ &nbsp; ×</span></div>
+    <a href={screenshotPath(lang, '03-accounts')} aria-label={t('accounts')}><img src={screenshotPath(lang, '03-accounts')} alt={t('accounts')} width="1366" height="768" fetchpriority="high" /></a>
+    <figcaption>{t('screenshotNote')}</figcaption>
+  </figure>
+</section>
+<div class="principle-strip"><a href={github}>{c('source')} · GitHub</a><a href={license}>MIT License</a><a href={release.store}>Microsoft Store</a><a href={path('/docs/security')}>{t('security')}</a></div>
+<section id="features" class="product-section" aria-labelledby="why-heading">
+  <p class="product-eyebrow">{c('whyLabel')}</p><h2 id="why-heading">{c('why')}</h2><p class="section-intro">{t('whoBody')}</p>
+  <div class="benefit-grid">{benefits.map(([heading, icon]) => <article><span class="benefit-icon" aria-hidden="true">{icon}</span><h3>{c(heading)}</h3><ul class="benefit-points">{points(heading).map(point => <li>{point}</li>)}</ul></article>)}</div>
+</section>
+<section id="desktop-app" class="product-section" aria-labelledby="daily-heading">
+  <div class="section-heading"><div><p class="product-eyebrow">{c('dailyLabel')}</p><h2 id="daily-heading">{c('daily')}</h2></div><a href={path('/docs/windows')}>{t('windowsGuide')}</a></div>
+  <div class="workflow-grid">{([{file: '05-qr', title: 'qr', body: 'qr'}, {file: '06-backups', title: 'backup', body: 'restore'}] as const).map(({file, title, body}) => <article class="workflow-card"><div class="workflow-copy"><h3>{t(title)}</h3><ul class="benefit-points">{points(body).map(point => <li>{point}</li>)}</ul></div><a href={screenshotPath(lang, file)}><img src={screenshotPath(lang, file)} alt={t(title)} width="1366" height="768" loading="lazy" /></a></article>)}</div>
+  <p class="product-note">{t('screenshotNote')}</p>
+</section>
+<section id="security" class="product-section trust-panel" aria-labelledby="trust-heading">
+  <div><p class="product-eyebrow">{t('security')}</p><h2 id="trust-heading">{c('trust')}</h2><p>{c('openBody')}</p><a class="btn btn-secondary" href={path('/docs/security')}>{t('security')}</a></div>
+  <div class="trust-details"><article><h3>{c('open')}</h3><a href={github}>GitHub</a> · <a href={license}>MIT License</a></article><article><h3>{c('protection')}</h3><p>{c('cryptoShort')}</p></article><article><h3>{c('limits')}</h3><ul class="benefit-points">{threatPoints.map(point => <li>{point}</li>)}</ul><p>{t('recovery')}</p></article></div>
+</section>
+<section id="comparison" class="product-section" aria-labelledby="comparison-heading">
+  <p class="product-eyebrow">{t('comparison')}</p><h2 id="comparison-heading">{c('compare')}</h2><p class="section-intro">{c('compareNote')}</p>
+  <div class="table-wrapper"><table><caption class="product-note">Desktop-2FA 1.0.0 / Aegis</caption><thead><tr><th scope="col">{t('features')}</th><th scope="col">Desktop-2FA</th><th scope="col">Aegis</th></tr></thead><tbody><tr><th scope="row">{c('platform')}</th><td>Windows 11 x64</td><td>Android</td></tr><tr><th scope="row">{c('source')}</th><td>{c('yes')}</td><td>{c('yes')}</td></tr><tr><th scope="row">TOTP</th><td>{c('yes')}</td><td>{c('yes')}</td></tr><tr><th scope="row">{t('backup')}</th><td>{c('yes')}</td><td>{c('yes')}</td></tr></tbody></table></div>
+  <p class="product-note">{c('sources')}: <a href={release.source + 'README.md'}>Desktop-2FA 1.0.0</a> · <a href="https://getaegis.app/">Aegis</a> · 2026-12-10</p>
+</section>
+<section id="ecosystem" class="product-section" aria-labelledby="ecosystem-heading">
+  <p class="product-eyebrow">{t('ecosystem')}</p><h2 id="ecosystem-heading">{c('ecosystem')}</h2>
+  <span id="development-status"></span><div class="ecosystem-cards"><article><span class="availability">{t('available')}</span><h3>Desktop-2FA</h3><p>{t('windowsBody')}</p><a href={path('/docs/windows')}>{t('windowsGuide')}</a><hr /><h3>{c('tools')}</h3><ul class="benefit-points">{points('cli').map(point => <li>{point}</li>)}{points('api').map(point => <li>{point}</li>)}</ul><a href={path('/docs/cli')}>{t('cli')}</a> · <a href={apiSource}>{c('apiTag')}</a></article><article class="watch-card"><div><span class="availability planned">{w('badge')} · {watchRelease.version}</span><h3>Desktop-2FA Watch</h3><p>{t('watchBody')}</p><a href="#watch">{w('details')}</a></div><img class="watch-card-preview" src="/screenshots/watch-0.4.0/native-card-round.png" alt="Desktop-2FA Watch 0.4.0 | Synthetic example" width="328" height="252" loading="lazy" /></article></div>
+</section>
+<WatchProgress />
+<Support />
+<section id="faq" class="product-section faq-section" aria-labelledby="faq-heading"><h2 id="faq-heading">{t('faq')}</h2><div>{questions.map(([q, a]) => <details><summary>{t(q)}</summary><p>{t(a)}</p></details>)}</div></section>
+<section id="install" class="product-section download-panel" aria-labelledby="download-heading"><p class="product-eyebrow">Desktop-2FA</p><h2 id="download-heading">{c('final')}</h2><p>{t('noPython')}</p><div class="product-actions"><a class="btn btn-primary" href={release.store}>{c('download')}</a><a class="btn btn-secondary" href={github}>{c('github')}</a></div><details class="install-options"><summary>{t('install')} · CLI / GitHub</summary><InstallContent /></details></section>

@@ -1,0 +1,23 @@
+---
+import { languageCodes } from '../i18n';
+---
+<script is:inline define:vars={{ supportedLanguages: languageCodes }}>
+  // Only the entry page negotiates language. Explicit localized/document URLs stay stable.
+  if (location.pathname === '/') {
+    let preferredLanguage;
+    try { preferredLanguage = localStorage.getItem('desktop2fa-language'); } catch { /* Storage is optional. */ }
+    // An explicit choice also works when browser storage is disabled.
+    const explicitLanguage = new URLSearchParams(location.search).get('lang');
+    if (supportedLanguages.includes(explicitLanguage)) preferredLanguage = explicitLanguage;
+    if (!supportedLanguages.includes(preferredLanguage)) {
+      const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+      preferredLanguage = browserLanguages.map(tag => tag.toLowerCase().split(/[-_]/)[0])
+        .find(language => supportedLanguages.includes(language)) || 'en';
+    }
+    if (preferredLanguage !== 'en') {
+      const target = new URL(location.href);
+      target.pathname = `/${preferredLanguage}/`;
+      location.replace(target.href);
+    }
+  }
+</script>

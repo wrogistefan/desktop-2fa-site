@@ -1,0 +1,23 @@
+---
+import { getLanguage, localPath, translator, type Message } from '../i18n';
+const lang = getLanguage(Astro.url.pathname);
+const t = translator(lang);
+const sections: [Message, Message[]][] = [
+  ['privacyCollection', ['privacyCollectionBody', 'privacyLocalData']],
+  ['privacyAnalytics', ['privacyAnalyticsBody']],
+  ['privacyThirdParty', ['privacyThirdPartyBody']],
+  ['privacyOpenSource', ['privacyOpenSourceBody']],
+];
+---
+<article class="docs-content">
+  <a class="back-link" href={localPath(lang)}>{t('home')}</a>
+  <h1>{t('privacyPolicy')}</h1>
+  <p>{t('privacyIntro')}</p>
+  {sections.map(([heading, paragraphs]) => <>
+    <h2>{t(heading)}</h2>
+    {paragraphs.map(paragraph => <p>{t(paragraph)}</p>)}
+  </>)}
+  <h2>{t('contact')}</h2>
+  <p>{t('privacyContactBody')}</p>
+  <p><a href="https://github.com/wrogistefan/desktop-2fa">https://github.com/wrogistefan/desktop-2fa</a></p>
+</article>
